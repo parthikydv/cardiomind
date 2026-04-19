@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}CardioMind{% endblock %}
+
+{% block body %}
+<main class="shell">
+    <section class="hero card">
+        <p class="eyebrow">Cardio Interval Trainer</p>
+        <h1>CardioMind</h1>
+        <p class="copy">A simple mobile-first run and walk timer with warmup, cooldown, and saved workout presets.</p>
+    </section>
+
+    <section class="timer card" id="timer-card">
+        <div class="timer-head">
+            <div>
+                <p class="eyebrow">Current Phase</p>
+                <h2 id="phase-label">Warmup</h2>
+            </div>
+            <div class="round-badge">
+                <span>Round</span>
+                <strong id="round-label">0 / 8</strong>
+            </div>
+        </div>
+
+        <div class="timer-ring">
+            <div class="timer-core">
+                <p class="timer-label">Time Left</p>
+                <p class="time-value" id="time-remaining">05:00</p>
+                <p class="next-label" id="next-label">Next: Run for 01:00</p>
+            </div>
+        </div>
+
+        <div class="stats">
+            <article class="stat">
+                <span>Total</span>
+                <strong id="total-time">19:30</strong>
+            </article>
+            <article class="stat">
+                <span>Elapsed</span>
+                <strong id="elapsed-time">00:00</strong>
+            </article>
+            <article class="stat">
+                <span>Status</span>
+                <strong id="status-label">Ready</strong>
+            </article>
+        </div>
+
+        <div class="controls">
+            <button type="button" class="button primary" id="start-pause-btn">Start</button>
+            <button type="button" class="button secondary" id="skip-btn">Skip</button>
+            <button type="button" class="button ghost" id="reset-btn">Reset</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Workout Setup</p>
+                <h2>Intervals</h2>
+            </div>
+            <button type="button" class="button secondary compact" id="save-preset-btn">Save</button>
+        </div>
+
+        <form class="grid" id="workout-form">
+            <label class="field full">
+                <span>Preset name</span>
+                <input id="preset-name" type="text" maxlength="40" placeholder="Starter Run/Walk">
+            </label>
+
+            <label class="field">
+                <span>Warmup</span>
+                <input id="warmup-input" type="number" min="0" max="1800" step="5" value="300">
+            </label>
+
+            <label class="field">
+                <span>Run</span>
+                <input id="run-input" type="number" min="5" max="1800" step="5" value="60">
+            </label>
+
+            <label class="field">
+                <span>Walk</span>
+                <input id="walk-input" type="number" min="5" max="1800" step="5" value="90">
+            </label>
+
+            <label class="field">
+                <span>Rounds</span>
+                <input id="rounds-input" type="number" min="1" max="50" step="1" value="8">
+            </label>
+
+            <label class="field full">
+                <span>Cooldown</span>
+                <input id="cooldown-input" type="number" min="0" max="1800" step="5" value="240">
+            </label>
+        </form>
+    </section>
+
+    <section class="card">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Saved Workouts</p>
+                <h2>Presets</h2>
+            </div>
+        </div>
+        <div id="preset-list" class="preset-list"></div>
+    </section>
+</main>
+{% endblock %}
